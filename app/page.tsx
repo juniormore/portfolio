@@ -1,25 +1,31 @@
 "use client"
 
 import React, { useState } from 'react';
-import { Github, Linkedin, Mail, Menu, X, Shield, Lock, Terminal, MessageSquare, Award, Target, Briefcase, GraduationCap, Users, Phone, MapPin } from 'lucide-react';
+import { Linkedin, Mail, Menu, X, Shield, Lock, Terminal, MessageSquare, Award, Target, Briefcase, GraduationCap, Users, Phone } from 'lucide-react';
 
 export default function Portfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToSection = (id: string) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      console.warn(`No element found with id: ${id}`);
+    }
     setIsMenuOpen(false);
   };
 
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 text-white">
+    <div className="min-h-screen bg-linear-to-br from-slate-950 via-blue-950 to-slate-950 text-white">
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-slate-950/90 backdrop-blur-md z-50 border-b border-cyan-500/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="text-xl font-bold flex items-center gap-2">
               <Shield className="text-cyan-400" size={24} />
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
                 Junior Moremong
               </span>
             </div>
@@ -58,12 +64,12 @@ export default function Portfolio() {
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto text-center">
           <div className="mb-8">
-            <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center relative overflow-hidden">
+            <div className="w-32 h-32 mx-auto rounded-full bg-linear-to-r from-cyan-500 to-blue-500 flex items-center justify-center relative overflow-hidden">
               <Shield size={64} className="text-white z-10" />
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-400 opacity-50 animate-pulse"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-cyan-400 to-blue-400 opacity-50 animate-pulse"></div>
             </div>
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-linear-to-r from-cyan-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
             Junior Moremong
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 mb-2">
@@ -276,19 +282,19 @@ export default function Portfolio() {
             </div>
             <ul className="space-y-3 text-gray-300">
               <li className="flex items-start gap-3">
-                <Shield className="text-cyan-400 mt-1 flex-shrink-0" size={20} />
+                <Shield className="text-cyan-400 mt-1 shrink-0" size={20} />
                 <span>Champion secure development practices and SSDLC implementation across national-scale projects</span>
               </li>
               <li className="flex items-start gap-3">
-                <Shield className="text-cyan-400 mt-1 flex-shrink-0" size={20} />
+                <Shield className="text-cyan-400 mt-1 shrink-0" size={20} />
                 <span>Harden web applications against OWASP Top 10 vulnerabilities</span>
               </li>
               <li className="flex items-start gap-3">
-                <Shield className="text-cyan-400 mt-1 flex-shrink-0" size={20} />
+                <Shield className="text-cyan-400 mt-1 shrink-0" size={20} />
                 <span>Secure API endpoints and configure TLS/HTTPS certificates</span>
               </li>
               <li className="flex items-start gap-3">
-                <Shield className="text-cyan-400 mt-1 flex-shrink-0" size={20} />
+                <Shield className="text-cyan-400 mt-1 shrink-0" size={20} />
                 <span>Deploy identity and access management platforms with role-based access control</span>
               </li>
             </ul>
@@ -358,7 +364,7 @@ export default function Portfolio() {
             <h2 className="text-4xl font-bold">Key Achievements</h2>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-gradient-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition">
+            <div className="bg-linear-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition">
               <div className="text-cyan-400 mb-4">
                 <Award size={40} />
               </div>
@@ -367,7 +373,7 @@ export default function Portfolio() {
               <p className="text-gray-400 text-sm">One of two Batswana selected for 15-member team representing Africa in international competition</p>
             </div>
 
-            <div className="bg-gradient-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition">
+            <div className="bg-linear-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition">
               <div className="text-cyan-400 mb-4">
                 <Users size={40} />
               </div>
@@ -376,7 +382,7 @@ export default function Portfolio() {
               <p className="text-gray-400 text-sm">Organized Botswana&apos;s first national cybersecurity competition</p>
             </div>
 
-            <div className="bg-gradient-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition">
+            <div className="bg-linear-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition">
               <div className="text-cyan-400 mb-4">
                 <Target size={40} />
               </div>
@@ -385,7 +391,7 @@ export default function Portfolio() {
               <p className="text-gray-400 text-sm">Led scenario-based response activities in national cybersecurity exercise</p>
             </div>
 
-            <div className="bg-gradient-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition">
+            <div className="bg-linear-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition">
               <div className="text-cyan-400 mb-4">
                 <MessageSquare size={40} />
               </div>
@@ -394,7 +400,7 @@ export default function Portfolio() {
               <p className="text-gray-400 text-sm">Chaired discussions with 20+ key stakeholders including CISO at ABSA, COO at BTC</p>
             </div>
 
-            <div className="bg-gradient-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition md:col-span-2">
+            <div className="bg-linear-to-br from-cyan-900/30 to-blue-900/30 border border-cyan-500/30 rounded-lg p-8 hover:border-cyan-500 transition md:col-span-2">
               <div className="text-cyan-400 mb-4">
                 <Users size={40} />
               </div>
