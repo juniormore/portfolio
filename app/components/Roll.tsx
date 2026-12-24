@@ -12,6 +12,9 @@ const start = (n: Note) => n.from[0] + (n.from[1] - 1) / 12
 const end = (n: Note) => n.to[0] + n.to[1] / 12
 const place = (year: number) => ((year - ROLL_START) / (ROLL_END - ROLL_START)) * 100
 const rows = (track: Track) => Math.max(...NOTES.filter((n) => n.track === track).map((n) => n.row)) + 1
+/** The spoken name keeps the words shown on the note, so voice control can find it. */
+const label = (n: Note) =>
+  `${n.title.startsWith(n.short) ? '' : `${n.short}: `}${n.title}, ${n.place}, ${n.when}`
 const IN_ORDER = [...NOTES].sort((a, b) => start(a) - start(b))
 
 /** A career as a piano roll: position is when, length is how long. */
@@ -83,7 +86,7 @@ export default function Roll() {
                     data-late={place(start(n)) > 84}
                     data-playing={playing}
                     aria-pressed={n.id === chosen}
-                    aria-label={`${n.title}, ${n.place}, ${n.when}`}
+                    aria-label={label(n)}
                     style={{ left: `${place(start(n))}%`, width: `${place(end(n)) - place(start(n))}%`, '--row': n.row } as React.CSSProperties}
                     onClick={() => { setChosen(n.id); play(n.pitch, 0.5, 1.8) }}
                   >

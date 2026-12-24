@@ -36,6 +36,9 @@ h2 { font: 300 clamp(2.2rem, 5.2vw, 5rem)/1.02 var(--display); font-stretch: 112
 .skip:focus { translate: 0 0; }
 
 .top { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem var(--edge); pointer-events: none; }
+/* Headlines pass under the links while scrolling. The blur keeps both readable. */
+.top::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -1.5rem; backdrop-filter: blur(14px) brightness(0.62); mask-image: linear-gradient(#000 55%, transparent); opacity: 0; animation: top-veil linear both; animation-timeline: scroll(); animation-range: 0 40vh; }
+@keyframes top-veil { to { opacity: 1; } }
 .top > * { pointer-events: auto; }
 .top nav { display: flex; gap: clamp(1rem, 2.2vw, 2rem); }
 .top nav a { display: grid; align-items: center; min-height: 44px; text-decoration: none; }
@@ -134,6 +137,7 @@ section[data-scene] { position: relative; padding-inline: var(--edge); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hint { display: none; }
+  .top::before { opacity: 1; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
