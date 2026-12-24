@@ -1,23 +1,20 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/anybody/wdth.css";
+import "@fontsource-variable/instrument-sans/index.css";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const description =
+  "Junior Moremong builds secure systems and leads a DevOps and cloud team in Gaborone, Botswana.";
 
 export const metadata: Metadata = {
-  title: "Junior Moremong",
-  description: "Portfolio of Junior Moremong",
+  title: "Junior Moremong, DevOps, cloud and security",
+  description,
+  openGraph: { title: "Junior Moremong", description, type: "website", locale: "en_GB" },
 };
+
+export const viewport: Viewport = { themeColor: "#1c0d15", colorScheme: "dark" };
 
 export default function RootLayout({
   children,
@@ -26,9 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body>
         {children}
         <Analytics />
         <SpeedInsights />
